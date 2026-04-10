@@ -1,0 +1,29 @@
+services:
+  franchise-api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+
+    environment:
+      PORT: 3000
+      IS_HTTPS: "false"
+      ALLOW_INSECURE_TLS: "false"
+      SQLITE_DB_PATH: /app/data/franchise_audit.db
+
+    healthcheck:
+      test:
+        [
+          "CMD-SHELL",
+          "node -e \"const http=require('http'); const req=http.get({host:'127.0.0.1', port:process.env.PORT || 3000, path:'/health-check'}, res => process.exit(res.statusCode === 200 ? 0 : 1)); req.on('error', () => process.exit(1));\"",
+        ]
+      interval: 3m
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+
+    stop_grace_period: 20s
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"

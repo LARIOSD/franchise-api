@@ -1,0 +1,25 @@
+services:
+  franchise-api:
+    build:
+      target: prod
+    container_name: franchise-api
+    environment:
+      NODE_ENV: production
+      PORT: 3000
+      IS_HTTPS: "false"
+      ALLOW_INSECURE_TLS: "false"
+      SQLITE_DB_PATH: /app/data/franchise_audit.db
+    ports:
+      - "127.0.0.1:${APP_PORT:-3000}:3000"
+    restart: unless-stopped
+    read_only: true
+    tmpfs:
+      - /tmp:size=64m,noexec,nosuid
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    pids_limit: 100
+    mem_limit: 512m
+    volumes:
+      - ./data:/app/data

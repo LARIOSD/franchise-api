@@ -1,0 +1,23 @@
+services:
+  franchise-api:
+    build:
+      target: dev
+    container_name: franchise-api-dev
+    command: npm run dev
+    environment:
+      NODE_ENV: development
+      PORT: ${PORT:-3000}
+      IS_HTTPS: "false"
+      ALLOW_INSECURE_TLS: ${ALLOW_INSECURE_TLS:-false}
+      SQLITE_DB_PATH: /app/data/franchise_audit.db
+    ports:
+      - "${PORT:-3000}:3000"
+    restart: "no"
+    volumes:
+      - .:/app
+      - franchise_api_node_modules:/app/node_modules
+      - franchise_api_data:/app/data
+
+volumes:
+  franchise_api_data:
+  franchise_api_node_modules:
